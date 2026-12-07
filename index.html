@@ -4,520 +4,567 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="KJUWgWHhQRWoNnximgfUgdgpqDYtctkI12ObS2IKzoc" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rhizzy — Software Developer & Cybersecurity Builder</title>
-<meta name="description" content="Rhizzy: software developer, cybersecurity builder, and technology entrepreneur. Projects, skills, and how to connect.">
+<title>Rhizzy — Security engineer &amp; builder</title>
+<meta name="description" content="Rhizzy builds open-source security tools and software products: scope-locked recon, attack-path analysis, website reverse-engineering, secret scanning and more. 15 security tools, 7 live demos.">
+<meta property="og:title" content="Rhizzy — Security engineer &amp; builder">
+<meta property="og:description" content="15 open-source security tools, 7 live demos, and the products they protect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rhizzyxvaici171-cloud.github.io/">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1E1C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23B5583A'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23FAF9F5'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0A0E14;
-    --bg-soft: #0D131C;
-    --panel: rgba(255,255,255,0.045);
-    --panel-border: rgba(255,255,255,0.09);
-    --text: #EDF2F7;
-    --text-dim: #8894A3;
-    --text-faint: #5B6472;
-    --cyan: #6EE7F0;
-    --violet: #A78BFA;
-    --display: 'Space Grotesk', system-ui, sans-serif;
-    --body: 'Manrope', system-ui, sans-serif;
-    --max: 720px;
+  /* Warm editorial portfolio: ivory canvas, serif display, clay accent, hairline structure.
+     Layout: sticky nav → hero (text + illustration) → featured trio → filterable tool index
+     → products → pull quote → about → footer. */
+  :root{
+    --bg:#FAF9F5; --bg-2:#F2F0E8; --card:#F5F3EC; --card-hover:#EFECE2; --panel:#ECE9DE;
+    --text:#141413; --text-2:#3D3C38; --muted:#6B6A64; --faint:#9A988F;
+    --line:#E4E1D7; --line-2:#D5D1C4;
+    --accent:#B5583A; --accent-hover:#9C4930; --accent-deco:#D97757; --accent-soft:#F1DFD4; --on-accent:#FFFFFF;
+    --good:#3F7A55; --good-bg:#E2EDE4; --kraft:#8E6236; --kraft-bg:#F2E6D6; --info:#44659A; --info-bg:#E3E9F3;
+    --shadow:0 1px 2px rgba(20,20,19,.04),0 10px 30px rgba(20,20,19,.05);
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --maxw:1120px;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1F1E1C; --bg-2:#262522; --card:#292825; --card-hover:#302F2B; --panel:#33322E;
+      --text:#F2F0E8; --text-2:#D9D6CC; --muted:#A6A398; --faint:#7C796F;
+      --line:#383733; --line-2:#47453F;
+      --accent:#D97757; --accent-hover:#E58B6D; --accent-deco:#D97757; --accent-soft:#3B2B23; --on-accent:#1F1E1C;
+      --good:#8CC79F; --good-bg:#233328; --kraft:#D9B08A; --kraft-bg:#382E24; --info:#9DB6E0; --info-bg:#252F3E;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.25);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1F1E1C; --bg-2:#262522; --card:#292825; --card-hover:#302F2B; --panel:#33322E;
+    --text:#F2F0E8; --text-2:#D9D6CC; --muted:#A6A398; --faint:#7C796F;
+    --line:#383733; --line-2:#47453F;
+    --accent:#D97757; --accent-hover:#E58B6D; --accent-deco:#D97757; --accent-soft:#3B2B23; --on-accent:#1F1E1C;
+    --good:#8CC79F; --good-bg:#233328; --kraft:#D9B08A; --kraft-bg:#382E24; --info:#9DB6E0; --info-bg:#252F3E;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.25);
+    color-scheme:dark;
   }
 
-  * { box-sizing: border-box; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:12px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-  html { scroll-behavior: smooth; }
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.32rem;
+    font-weight:500;letter-spacing:-.01em}
+  .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;
+    font-family:var(--serif);font-size:1.15rem;font-weight:500;line-height:1}
+  .nav-links{display:flex;gap:4px;margin-left:12px}
+  .nav-links a{text-decoration:none;color:var(--text-2);font-size:.95rem;font-weight:500;padding:8px 12px;border-radius:8px}
+  .nav-links a:hover{background:var(--bg-2);color:var(--text)}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .icon-btn{width:38px;height:38px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--text-2);
+    display:grid;place-items:center;cursor:pointer}
+  .icon-btn:hover{background:var(--bg-2);color:var(--text)}
+  .icon-btn svg{width:17px;height:17px}
+  .icon-btn svg[hidden]{display:none}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--body);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.97rem;
+    text-decoration:none;border:1px solid transparent;transition:background-color .18s,border-color .18s,color .18s;line-height:1.2}
+  .btn-accent{background:var(--accent);color:var(--on-accent)}
+  .btn-accent:hover{background:var(--accent-hover)}
+  .btn-dark{background:var(--text);color:var(--bg);padding:9px 15px;font-size:.92rem}
+  .btn-dark:hover{opacity:.88}
+  .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .btn-ghost:hover{background:var(--bg-2)}
+  .btn svg{width:16px;height:16px}
+
+  /* hero */
+  .hero{padding:clamp(56px,9vw,116px) 0 clamp(56px,7vw,92px)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:.9rem;font-weight:500}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-deco)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+  h1{font-size:clamp(2.7rem,6.1vw,4.8rem);line-height:1.03;letter-spacing:-.028em;font-variation-settings:"opsz" 72}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{margin:26px 0 0;font-size:clamp(1.08rem,1.6vw,1.2rem);color:var(--text-2);max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:48px 0 0;padding-top:26px;border-top:1px solid var(--line);max-width:34em}
+  .stats dt{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stats dd{margin:8px 0 0;color:var(--muted);font-size:.9rem;line-height:1.35}
+  .hero-art{position:relative}
+  .hero-art svg{display:block;width:100%;height:auto}
+
+  /* sections */
+  .section{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
+  .section-head{max-width:42em;margin-bottom:clamp(32px,4vw,48px)}
+  .section-head .eyebrow{margin-bottom:16px}
+  h2{font-size:clamp(2rem,3.7vw,2.95rem);line-height:1.08;letter-spacing:-.022em;font-variation-settings:"opsz" 60}
+  .section-lede{margin:16px 0 0;color:var(--text-2);font-size:1.08rem}
+
+  /* featured */
+  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:18px;min-width:0}
+  .feature-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .feature h3{font-size:1.7rem;letter-spacing:-.015em;font-variation-settings:"opsz" 40}
+  .kind{font-size:.78rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .feature .pitch{margin:-6px 0 0;color:var(--text-2);font-size:1rem;line-height:1.55}
+  .viz{background:var(--panel);border-radius:12px;padding:16px;font-family:var(--mono);font-size:.74rem;line-height:1.75;
+    color:var(--text-2);overflow-x:auto;min-height:150px}
+  .viz .p{color:var(--accent)}
+  .viz .c{color:var(--accent)} .viz .h{color:var(--kraft)} .viz .ok{color:var(--good)} .viz .dim{color:var(--faint)}
+  .viz-line{white-space:pre}
+  .chain{display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:.84rem}
+  .chain-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .node{background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:6px 10px;color:var(--text);font-weight:500}
+  .arrow{color:var(--faint)}
+  .cut{margin-top:6px;color:var(--good);font-weight:600}
+  .bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:.95rem;color:var(--text-2)}
+  .bullets li{display:flex;gap:10px;line-height:1.5}
+  .bullets li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent-deco);margin-top:.6em}
+  .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:6px}
+  .tlink{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.93rem;text-decoration:none;color:var(--text)}
+  .tlink .ar{transition:transform .18s;color:var(--accent)}
+  .tlink:hover{color:var(--accent)}
+  .tlink:hover .ar{transform:translate(2px,-2px)}
+
+  /* tools */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chip{cursor:pointer;font:inherit;font-size:.9rem;font-weight:500;color:var(--text-2);background:transparent;
+    border:1px solid var(--line-2);border-radius:999px;padding:8px 15px;display:inline-flex;gap:8px;align-items:center}
+  .chip:hover{background:var(--bg-2);color:var(--text)}
+  .chip .n{color:var(--faint);font-variant-numeric:tabular-nums;font-size:.82rem}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip[aria-pressed="true"] .n{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+  .tools{list-style:none;margin:0;padding:0}
+  .tool{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.8fr) auto;gap:24px;align-items:baseline;
+    padding:22px 6px;border-bottom:1px solid var(--line)}
+  .tool:first-child{border-top:1px solid var(--line)}
+  .tool[hidden]{display:none}
+  .tool h3{font-size:1.32rem;font-weight:500;letter-spacing:-.01em;font-variation-settings:"opsz" 30}
+  .tool p{margin:5px 0 0;color:var(--muted);font-size:.97rem;line-height:1.55;max-width:40em}
+  .meta{display:flex;flex-direction:column;gap:7px;align-items:flex-start;font-size:.86rem;color:var(--muted)}
+  .pill{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pill.live{color:var(--good);background:var(--good-bg)}
+  .pill.report{color:var(--kraft);background:var(--kraft-bg)}
+  .pill.dev{color:var(--info);background:var(--info-bg)}
+  .pill.beta{color:var(--good);background:var(--good-bg)}
+  .pill.concept{color:var(--kraft);background:var(--kraft-bg)}
+  .tool .links{margin:0;padding:0;justify-content:flex-end;gap:18px;white-space:nowrap}
+
+  /* products */
+  .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .product{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+  .product h3{font-size:1.55rem;letter-spacing:-.015em}
+  .product p{margin:0;color:var(--text-2);font-size:.98rem;line-height:1.55}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+  .stack span{font-size:.78rem;color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:2px 8px}
+
+  /* quote */
+  .pull{margin:0;max-width:48em}
+  .pull blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,2.9vw,2.25rem);
+    line-height:1.3;letter-spacing:-.012em;border-left:3px solid var(--accent-deco);padding-left:clamp(18px,3vw,30px);text-wrap:pretty}
+  .pull figcaption{margin:20px 0 0;padding-left:clamp(21px,3vw,33px);color:var(--muted);font-size:.98rem}
+  .pull figcaption a{color:var(--accent);font-weight:600;text-decoration:none}
+  .pull figcaption a:hover{text-decoration:underline}
+
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px)}
+  .about .prose p{margin:0 0 18px;color:var(--text-2);font-size:1.06rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .tags span{font-size:.88rem;color:var(--text-2);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+  .label{font-size:.9rem;color:var(--muted);font-weight:500;margin:30px 0 0}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,84px) 0 40px}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-end}
+  .motto{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin:0}
+  .motto em{font-style:italic;color:var(--accent)}
+  .social{display:flex;flex-wrap:wrap;gap:6px 20px}
+  .social a{text-decoration:none;color:var(--text-2);font-weight:500;font-size:.95rem}
+  .social a:hover{color:var(--accent)}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:.88rem}
+  .foot-bottom a{color:var(--muted);text-decoration:none}
+  .foot-bottom a:hover{color:var(--accent)}
+
+  @media (max-width:1100px){
+    .features{grid-template-columns:1fr}
   }
-
-  a { color: inherit; }
-
-  .aurora {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
+  @media (max-width:1100px) and (min-width:761px){
+    .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:32px;row-gap:16px;
+      grid-template-areas:"top viz" "pitch viz" "bul viz" "links viz";grid-template-rows:auto auto auto 1fr}
+    .feature-top{grid-area:top} .feature .pitch{grid-area:pitch;margin:0} .feature .bullets{grid-area:bul}
+    .feature .links{grid-area:links;align-self:end} .feature .viz{grid-area:viz;align-self:start}
   }
-
-  .aurora::before,
-  .aurora::after,
-  .aurora .blob-3 {
-    content: "";
-    position: absolute;
-    width: 60vmax;
-    height: 60vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.28;
-    will-change: transform;
+  @media (max-width:960px){
+    .products{grid-template-columns:1fr}
+    .tool{grid-template-columns:minmax(0,1fr) auto}
+    .tool .meta{grid-column:1;flex-direction:row;flex-wrap:wrap;align-items:center}
+    .tool .links{grid-column:2;grid-row:1}
   }
-
-  .aurora::before {
-    background: var(--cyan);
-    top: -20%;
-    left: -10%;
-    animation: drift-a 34s ease-in-out infinite alternate;
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-art{max-width:340px;order:-1;margin-bottom:-8px}
+    .about{grid-template-columns:1fr}
   }
-
-  .aurora::after {
-    background: var(--violet);
-    bottom: -25%;
-    right: -15%;
-    animation: drift-b 40s ease-in-out infinite alternate;
+  @media (max-width:720px){ .nav-links{display:none} }
+  @media (max-width:560px){
+    .tool{grid-template-columns:1fr;gap:12px}
+    .tool .links{grid-column:1;grid-row:auto;justify-content:flex-start}
+    .stats{gap:12px}
   }
-
-  .aurora .blob-3 {
-    width: 45vmax;
-    height: 45vmax;
-    background: #4C6EF5;
-    top: 30%;
-    left: 35%;
-    opacity: 0.16;
-    animation: drift-c 46s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift-a {
-    from { transform: translate(0, 0) scale(1); }
-    to   { transform: translate(12vw, 10vh) scale(1.15); }
-  }
-
-  @keyframes drift-b {
-    from { transform: translate(0, 0) scale(1); }
-    to   { transform: translate(-10vw, -14vh) scale(1.1); }
-  }
-
-  @keyframes drift-c {
-    from { transform: translate(-8vw, 6vh) scale(1); }
-    to   { transform: translate(9vw, -8vh) scale(1.2); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .aurora::before, .aurora::after, .aurora .blob-3 { animation: none; }
-  }
-
-  .content {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ---------- Mark ---------- */
-
-  .mark {
-    position: fixed;
-    top: 22px;
-    left: 22px;
-    z-index: 2;
-    width: 34px;
-    height: 34px;
-    opacity: 0.85;
-  }
-
-  /* ---------- Hero ---------- */
-
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 100px 24px 64px;
-  }
-
-  .hero-name {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2.6rem, 10vw, 4.2rem);
-    letter-spacing: -0.02em;
-    margin: 0 0 14px;
-    background: linear-gradient(120deg, var(--text) 40%, var(--cyan) 75%, var(--violet) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.1s forwards;
-  }
-
-  .hero-role {
-    font-family: var(--display);
-    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-    color: var(--text-dim);
-    margin: 0 0 20px;
-    font-weight: 500;
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.25s forwards;
-  }
-
-  .hero-tagline {
-    max-width: 46ch;
-    color: var(--text-dim);
-    font-size: 1.02rem;
-    margin: 0 0 40px;
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.4s forwards;
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-name, .hero-role, .hero-tagline { animation: none; opacity: 1; }
-  }
-
-  /* ---------- Links grid ---------- */
-
-  .links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-    gap: 10px;
-    width: 100%;
-    max-width: 460px;
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.55s forwards;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .links { animation: none; opacity: 1; }
-  }
-
-  .link-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 16px;
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    text-decoration: none;
-    color: var(--text);
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
-  }
-
-  .link-btn:hover, .link-btn:focus-visible {
-    border-color: var(--cyan);
-    background: rgba(110, 231, 240, 0.06);
-    transform: translateY(-1px);
-  }
-
-  .link-btn:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 2px;
-  }
-
-  .link-btn svg { flex-shrink: 0; width: 18px; height: 18px; }
-
-  .link-btn.email { grid-column: span 2; justify-content: center; }
-
-  /* ---------- Sections ---------- */
-
-  section {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 72px 24px;
-  }
-
-  .section-label {
-    font-family: var(--display);
-    font-size: 0.85rem;
-    color: var(--cyan);
-    font-weight: 500;
-    margin: 0 0 12px;
-  }
-
-  h2 {
-    font-family: var(--display);
-    font-size: clamp(1.5rem, 4vw, 1.9rem);
-    font-weight: 600;
-    margin: 0 0 20px;
-    letter-spacing: -0.01em;
-  }
-
-  .prose p {
-    color: var(--text-dim);
-    font-size: 1.02rem;
-    max-width: 62ch;
-  }
-
-  .prose strong { color: var(--text); font-weight: 600; }
-
-  /* ---------- Security highlight ---------- */
-
-  .highlight {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-left: 2px solid var(--violet);
-    border-radius: 12px;
-    padding: 28px 26px;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  .highlight p {
-    color: var(--text-dim);
-    font-size: 0.98rem;
-    margin: 0;
-  }
-
-  .highlight strong { color: var(--text); }
-
-  /* ---------- Project ledger ---------- */
-
-  .ledger {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ledger-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    gap: 6px 16px;
-    padding: 22px 0;
-    border-top: 1px solid var(--panel-border);
-    text-decoration: none;
-    color: inherit;
-    transition: padding-left 0.2s ease;
-  }
-
-  .ledger-row:last-child { border-bottom: 1px solid var(--panel-border); }
-
-  .ledger-row.has-link:hover,
-  .ledger-row.has-link:focus-visible {
-    padding-left: 8px;
-    outline: none;
-  }
-
-  .ledger-row.has-link:hover .ledger-name,
-  .ledger-row.has-link:focus-visible .ledger-name {
-    color: var(--cyan);
-  }
-
-  .ledger-name {
-    font-family: var(--display);
-    font-size: 1.08rem;
-    font-weight: 600;
-    transition: color 0.2s ease;
-  }
-
-  .ledger-status {
-    font-size: 0.8rem;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--panel-border);
-    color: var(--text-dim);
-    white-space: nowrap;
-    height: fit-content;
-  }
-
-  .ledger-status.live { color: var(--cyan); border-color: rgba(110,231,240,0.3); }
-  .ledger-status.dev { color: var(--violet); border-color: rgba(167,139,250,0.3); }
-  .ledger-status.beta { color: #F0B429; border-color: rgba(240,180,41,0.35); }
-
-  .ledger-desc {
-    grid-column: 1 / -1;
-    color: var(--text-dim);
-    font-size: 0.94rem;
-    max-width: 58ch;
-    margin: 4px 0 0;
-  }
-
-  /* ---------- Tags ---------- */
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tag {
-    font-size: 0.85rem;
-    color: var(--text-dim);
-    border: 1px solid var(--panel-border);
-    border-radius: 999px;
-    padding: 6px 14px;
-  }
-
-  /* ---------- Footer ---------- */
-
-  footer {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-    text-align: center;
-  }
-
-  footer p {
-    color: var(--text-faint);
-    font-size: 0.88rem;
-    margin: 0 0 4px;
-  }
-
-  footer .principle {
-    font-family: var(--display);
-    color: var(--text-dim);
-    font-size: 0.95rem;
-    margin-bottom: 18px;
-  }
-
-  @media (max-width: 480px) {
-    .links { grid-template-columns: 1fr 1fr; }
-    section { padding: 56px 20px; }
-  }
-
-  @media (max-width: 360px) {
-    .links { grid-template-columns: 1fr; }
-    .link-btn.email { grid-column: span 1; }
-  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<div class="aurora" aria-hidden="true"><div class="blob-3"></div></div>
-
-<svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" style="stroke: var(--cyan); stroke-width: 1.4; opacity: 0.7;"/>
-  <circle cx="20" cy="14" r="2" style="fill: var(--cyan);"/>
-  <circle cx="13" cy="24" r="2" style="fill: var(--violet);"/>
-  <circle cx="27" cy="24" r="2" style="fill: var(--text);"/>
-  <line x1="20" y1="14" x2="13" y2="24" style="stroke: var(--text-faint); stroke-width: 1;"/>
-  <line x1="20" y1="14" x2="27" y2="24" style="stroke: var(--text-faint); stroke-width: 1;"/>
-  <line x1="13" y1="24" x2="27" y2="24" style="stroke: var(--text-faint); stroke-width: 1;"/>
-</svg>
-
-<div class="content">
-
-  <section class="hero" style="padding-top:100px;">
-    <h1 class="hero-name">Rhizzy</h1>
-    <p class="hero-role">Software Developer · Cybersecurity Builder · Technology Entrepreneur</p>
-    <p class="hero-tagline">I build software, break it on purpose to understand it, and turn ideas into working products.</p>
-
-    <nav class="links" aria-label="Connect">
-      <a class="link-btn" href="https://github.com/rhizzyxvaici171-cloud" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.29 9.43 7.86 10.96.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.07.78 2.16v3.2c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub
-      </a>
-      <a class="link-btn" href="https://www.tiktok.com/@rhizzyxvaici?_r=1&_t=ZS-99jFt0uekvC" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-3.14-1.4V15.4a5.1 5.1 0 1 1-4.4-5.05v2.36a2.75 2.75 0 1 0 1.93 2.63V2h2.46a4.28 4.28 0 0 0 3.15 4.13V8.4a6.62 6.62 0 0 1-3.15-.81v.01a6.6 6.6 0 0 0 3.15 8.72v-2.5a4.15 4.15 0 0 1-2.46-1.09V5.82Z"/></svg>
-        TikTok
-      </a>
-      <a class="link-btn" href="https://www.linkedin.com/in/rhizzy-x-vaici-53b99a3a8" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-        LinkedIn
-      </a>
-      <a class="link-btn" href="https://www.facebook.com/profile.php?id=61592984109378" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.52l.38-2.93h-2.9V8.7c0-.85.24-1.43 1.45-1.43h1.55V4.65c-.27-.04-1.2-.12-2.27-.12-2.25 0-3.79 1.37-3.79 3.89v2.17H8.03v2.93h2.41V21h3.06Z"/></svg>
-        Facebook
-      </a>
-      <a class="link-btn email" href="mailto:rhizzyxvaici171@gmail.com">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.3 5.47a.8.8 0 0 0 .96 0L19.8 6H4.2ZM4 7.7V18h16V7.7l-7.03 5.27a2.3 2.3 0 0 1-2.74 0L4 7.7Z"/></svg>
-        rhizzyxvaici171@gmail.com
-      </a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rhizzy, home"><span class="mark" aria-hidden="true">R</span>Rhizzy</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#tools">Tools</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
     </nav>
-  </section>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme">
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" hidden><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-dark" href="https://github.com/rhizzyxvaici171-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
 
-  <section class="prose">
-    <p class="section-label">What I build</p>
-    <h2>Software with security built into the architecture, not bolted on after.</h2>
-    <p>I'm a software developer and cybersecurity-focused builder working across full-stack web and mobile development, backend systems, and application security. I care about what happens when a system is used the way it wasn't meant to be: what a malicious client could forge, what a server should never trust, and what a database should enforce on its own.</p>
-    <p>Beyond the code, I'm interested in the business side of technology: taking an idea from problem to product, and building things that create real value rather than another feature in a crowded market.</p>
-  </section>
-
-  <section>
-    <p class="section-label">Track record</p>
-    <div class="highlight">
-      <p>During an authorized security review, I discovered that an application had <strong>exposed API keys directly in client-side code</strong>, an oversight that could have led to significant, unplanned financial cost. I reported it and helped move the affected keys to secure server-side handling. It's the kind of small, overlooked detail that carries real financial risk, and it's why I treat security as part of the architecture rather than a final checklist item.</p>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Security engineer &amp; builder</p>
+        <h1>I build software, and break it <em>on purpose</em> to understand it.</h1>
+        <p class="lede">Open-source security tools for recon, attack-path analysis, secret scanning and reverse-engineering, plus the products they protect. Everything here is real, tested and on GitHub.</p>
+        <div class="cta">
+          <a class="btn btn-accent" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#tools">Browse all 15 tools</a>
+        </div>
+        <dl class="stats">
+          <div><dt>15</dt><dd>Open-source security tools</dd></div>
+          <div><dt>7</dt><dd>Live demos and sample reports</dd></div>
+          <div><dt>3</dt><dd>Products in the works</dd></div>
+        </dl>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M226 38c78 4 152 52 170 128 19 80-22 170-96 210-70 38-170 30-226-30C22 288 26 196 70 128 108 70 160 35 226 38Z" fill="var(--accent-soft)"/>
+          <g stroke="var(--text)" stroke-width="2.2" stroke-linecap="round">
+            <path d="M128 168 L210 122 L292 158 L248 238 L150 262 Z" opacity=".9"/>
+            <path d="M128 168 L248 238 M210 122 L150 262 M292 158 L332 262 L248 238" opacity=".55"/>
+          </g>
+          <g stroke="var(--text)" stroke-width="2.2">
+            <circle cx="128" cy="168" r="8" fill="var(--bg)"/>
+            <circle cx="210" cy="122" r="8" fill="var(--bg)"/>
+            <circle cx="150" cy="262" r="8" fill="var(--bg)"/>
+            <circle cx="332" cy="262" r="8" fill="var(--bg)"/>
+            <circle cx="292" cy="158" r="9" fill="var(--accent-deco)"/>
+            <circle cx="248" cy="238" r="9" fill="var(--accent-deco)"/>
+          </g>
+          <circle cx="268" cy="196" r="76" stroke="var(--text)" stroke-width="3.2"/>
+          <path d="M322 250 L378 306" stroke="var(--text)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M226 168a52 52 0 0 1 40-24" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <section>
-    <p class="section-label">Featured work</p>
-    <div class="ledger">
-
-      <a class="ledger-row has-link" href="https://github.com/rhizzyxvaici171-cloud/-sentinel-" target="_blank" rel="noopener">
-        <span class="ledger-name">Sentinel</span>
-        <span class="ledger-status live">Live</span>
-        <p class="ledger-desc">Password strength meter and breach checker using the k-anonymity model, so a password is never transmitted to check it against known breaches.</p>
-      </a>
-
-      <a class="ledger-row has-link" href="https://github.com/rhizzyxvaici171-cloud/tokenscope" target="_blank" rel="noopener">
-        <span class="ledger-name">TokenScope</span>
-        <span class="ledger-status live">Live</span>
-        <p class="ledger-desc">JWT decoder and vulnerability inspector that flags real issues like alg:none, missing expiry, and weak signing algorithms.</p>
-      </a>
-
-      <a class="ledger-row has-link" href="https://github.com/rhizzyxvaici171-cloud/leakhound" target="_blank" rel="noopener">
-        <span class="ledger-name">LeakHound</span>
-        <span class="ledger-status live">Live</span>
-        <p class="ledger-desc">CLI tool that scans a codebase for accidentally committed API keys and credentials, built directly from a real finding.</p>
-      </a>
-
-      <a class="ledger-row has-link" href="https://github.com/rhizzyxvaici171-cloud/bastion" target="_blank" rel="noopener">
-        <span class="ledger-name">Bastion</span>
-        <span class="ledger-status live">Live</span>
-        <p class="ledger-desc">Dependency-free authentication API with a from-scratch JWT implementation built to resist alg:none and algorithm-confusion attacks.</p>
-      </a>
-
-      <div class="ledger-row">
-        <span class="ledger-name">SkillForge</span>
-        <span class="ledger-status dev">In development</span>
-        <p class="ledger-desc">A full-stack competitive skill platform with server-side grading, database-level anti-cheat, and idempotent reward settlement.</p>
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Selected work</p>
+        <h2>Three tools I'm proudest of</h2>
+        <p class="section-lede">Each one started from a gap in how security tools usually behave.</p>
       </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-top"><h3>ScopeHound</h3><span class="kind">Python · CLI</span></div>
+          <p class="pitch">Recon that refuses to leave your written scope, and logs every connection to prove it.</p>
+          <div class="viz" aria-label="Example ScopeHound output">
+            <div class="viz-line"><span class="p">$</span> scopehound scan --scope-file scope.txt \</div>
+            <div class="viz-line">    --reverse-engineer --html report.html</div>
+            <div class="viz-line"> </div>
+            <div class="viz-line"><span class="c">●</span> CRITICAL  Redis reachable        :6379</div>
+            <div class="viz-line"><span class="h">●</span> HIGH      Admin console open    :8081</div>
+            <div class="viz-line"><span class="h">●</span> HIGH      Secret in client JS   :8082</div>
+            <div class="viz-line"><span class="ok">✓</span> <span class="dim">nothing outside scope touched</span></div>
+          </div>
+          <ul class="bullets">
+            <li>Checks both the hostname and the IP it resolves to, so DNS rebinding can't drag it off-target</li>
+            <li>Rebuilds a web target's API map from its JavaScript</li>
+            <li>Zero dependencies, with a practice lab on loopback</li>
+          </ul>
+          <div class="links">
+            <a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/scopehound" target="_blank" rel="noopener">Repository <span class="ar">↗</span></a>
+            <a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/scopehound/" target="_blank" rel="noopener">Sample report <span class="ar">↗</span></a>
+          </div>
+        </article>
 
-      <div class="ledger-row">
-        <span class="ledger-name">FitSure</span>
-        <span class="ledger-status dev">Concept stage</span>
-        <p class="ledger-desc">An AR-powered shopping confidence platform exploring virtual try-on and verified buyer evidence to reduce pre-purchase uncertainty.</p>
+        <article class="feature">
+          <div class="feature-top"><h3>ChainBreaker</h3><span class="kind">Python · CLI</span></div>
+          <p class="pitch">Finds attack chains, not just findings, then plans the fewest fixes that break them all.</p>
+          <div class="viz" aria-label="Illustration of an attack chain">
+            <div class="chain">
+              <div class="chain-row"><span class="node">Leaked token</span><span class="arrow">→</span><span class="node">Over-broad role</span></div>
+              <div class="chain-row"><span class="arrow">→</span><span class="node">Exposed endpoint</span><span class="arrow">→</span><span class="node">Impact</span></div>
+              <div class="cut">✂ One fix breaks the whole path</div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Links weaknesses across code, config and containers</li>
+            <li>Ranks fixes by how many chains they break, not raw severity</li>
+            <li>Runs in CI as a GitHub Action</li>
+          </ul>
+          <div class="links">
+            <a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/chainbreaker" target="_blank" rel="noopener">Repository <span class="ar">↗</span></a>
+            <a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/chainbreaker/" target="_blank" rel="noopener">Sample report <span class="ar">↗</span></a>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><h3>ReverseScope</h3><span class="kind">JavaScript · Browser</span></div>
+          <p class="pitch">Point it at a site's front-end and it rebuilds a draft of the system behind it.</p>
+          <div class="viz" aria-label="Example ReverseScope reconstruction">
+            <div class="viz-line"><span class="dim">client</span>  ShopFront · Next.js</div>
+            <div class="viz-line">  ├─ GET  /api/v2/products</div>
+            <div class="viz-line">  ├─ GET  /api/v2/admin/users  <span class="h">high</span></div>
+            <div class="viz-line">  └─ POST /api/v2/payments/refund <span class="h">high</span></div>
+            <div class="viz-line"> </div>
+            <div class="viz-line"><span class="ok">→</span> client.js · openapi.json · server.js</div>
+            <div class="viz-line"><span class="c">!</span> <span class="dim">JWT decoded:</span> role=admin</div>
+          </div>
+          <ul class="bullets">
+            <li>Recovers the stack, hidden API routes and leaked secrets</li>
+            <li>Generates an architecture diagram, API client, OpenAPI spec and server stub</li>
+            <li>Runs entirely in your browser; nothing is uploaded</li>
+          </ul>
+          <div class="links">
+            <a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/reversescope" target="_blank" rel="noopener">Repository <span class="ar">↗</span></a>
+            <a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/reversescope/" target="_blank" rel="noopener">Live demo <span class="ar">↗</span></a>
+          </div>
+        </article>
       </div>
-
-      <div class="ledger-row">
-        <span class="ledger-name">R-Guild</span>
-        <span class="ledger-status beta">Beta, real users</span>
-        <p class="ledger-desc">A mobile security and digital-wellness app covering device recovery, permission monitoring, intruder detection, and family safety. In beta with real users, not yet on the Play Store.</p>
-      </div>
-
     </div>
   </section>
 
-  <section>
-    <p class="section-label">Currently exploring</p>
-    <div class="tags">
-      <span class="tag">Application security</span>
-      <span class="tag">Cloud security</span>
-      <span class="tag">Linux</span>
-      <span class="tag">Penetration testing</span>
-      <span class="tag">Full-stack development</span>
-      <span class="tag">Mobile development</span>
-      <span class="tag">System design</span>
-      <span class="tag">Startup fundamentals</span>
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Every tool</p>
+        <h2>The full toolbox</h2>
+        <p class="section-lede">Small, focused tools, each built around one security problem. Mostly zero-dependency, tested, and made for authorized use.</p>
+      </div>
+      <div class="filters" role="toolbar" aria-label="Filter tools">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="n">15</span></button>
+        <button class="chip" type="button" data-f="recon" aria-pressed="false">Recon &amp; attack paths <span class="n">3</span></button>
+        <button class="chip" type="button" data-f="code" aria-pressed="false">Code &amp; secrets <span class="n">4</span></button>
+        <button class="chip" type="button" data-f="web" aria-pressed="false">Web &amp; identity <span class="n">5</span></button>
+        <button class="chip" type="button" data-f="detect" aria-pressed="false">Detection &amp; labs <span class="n">3</span></button>
+      </div>
+      <ul class="tools" id="tool-list">
+        <li class="tool" data-cat="recon">
+          <div><h3>ScopeHound</h3><p>Authorized network recon that stays in scope: discovers hosts, scans services, flags dangerous exposures and reverse-engineers web targets.</p></div>
+          <div class="meta"><span>Python · CLI</span><span class="pill report">Sample report</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/scopehound" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/scopehound/" target="_blank" rel="noopener">Report <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="recon">
+          <div><h3>ChainBreaker</h3><p>Links weaknesses across code, config and containers into real attack chains, then plans the fewest fixes that break them all.</p></div>
+          <div class="meta"><span>Python · CLI</span><span class="pill report">Sample report</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/chainbreaker" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/chainbreaker/" target="_blank" rel="noopener">Report <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="recon">
+          <div><h3>ReverseScope</h3><p>Reverse-engineers a website from its front-end, then rebuilds a draft diagram, API client, OpenAPI spec and server stub.</p></div>
+          <div class="meta"><span>JavaScript · Browser</span><span class="pill live">Live demo</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/reversescope" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/reversescope/" target="_blank" rel="noopener">Demo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="code">
+          <div><h3>LeakHound</h3><p>Scans a codebase for committed API keys, tokens and credentials before they reach a public repo, with an entropy fallback for custom formats. Built to run in CI.</p></div>
+          <div class="meta"><span>Python · CLI</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/leakhound" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="code">
+          <div><h3>Excavator</h3><p>Searches a repository's full git history for secrets, including ones that were committed and later deleted.</p></div>
+          <div class="meta"><span>Python · CLI</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/excavator" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="code">
+          <div><h3>Vetter</h3><p>Dependency-free static analyzer for Python and JavaScript: injection, insecure deserialization, disabled TLS verification and weak cryptography.</p></div>
+          <div class="meta"><span>Python · CLI</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/vetter" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="code">
+          <div><h3>Custodian</h3><p>File-integrity monitor. Records a cryptographic baseline of a directory, then shows exactly what was modified, added, removed or re-permissioned.</p></div>
+          <div class="meta"><span>Python · CLI</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/custodian" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="web">
+          <div><h3>Bastion</h3><p>Zero-dependency authentication API with a from-scratch JWT implementation immune to alg:none and algorithm confusion, plus refresh-token theft detection.</p></div>
+          <div class="meta"><span>Python · API</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/bastion" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="web">
+          <div><h3>TokenScope</h3><p>JWT decoder and vulnerability inspector that flags alg:none, missing expiry and weak signing algorithms, with no network calls.</p></div>
+          <div class="meta"><span>JavaScript · Browser</span><span class="pill live">Live demo</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/tokenscope" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/tokenscope/" target="_blank" rel="noopener">Demo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="web">
+          <div><h3>Sentinel</h3><p>Password strength and breach checker using k-anonymity, so the password itself never leaves your browser.</p></div>
+          <div class="meta"><span>JavaScript · Browser</span><span class="pill live">Live demo</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/sentinel" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/sentinel/" target="_blank" rel="noopener">Demo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="web">
+          <div><h3>Warden</h3><p>Content-Security-Policy builder and auditor that finds the misconfigurations which look fine but silently do nothing.</p></div>
+          <div class="meta"><span>JavaScript · Browser</span><span class="pill live">Live demo</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/warden" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/warden/" target="_blank" rel="noopener">Demo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="web">
+          <div><h3>PhishLens</h3><p>URL phishing inspector that catches the @ trick, look-alike domains and other link traps before you click.</p></div>
+          <div class="meta"><span>JavaScript · Browser</span><span class="pill live">Live demo</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/phishlens" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a><a class="tlink" href="https://rhizzyxvaici171-cloud.github.io/phishlens/" target="_blank" rel="noopener">Demo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="detect">
+          <div><h3>SentinelAI</h3><p>AI security log analyzer: parses auth logs, detects brute force and credential stuffing from aggregated stats, and answers questions grounded in the evidence.</p></div>
+          <div class="meta"><span>Python · FastAPI · React</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/Sentinel-AI" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="detect">
+          <div><h3>GroupShield</h3><p>Self-hosted WhatsApp group guard that removes crash messages and stops spam, link floods and raids, with a control dashboard.</p></div>
+          <div class="meta"><span>Node.js</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/groupshield" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+        <li class="tool" data-cat="detect">
+          <div><h3>Brute Force Lab</h3><p>An intentionally vulnerable login app for teaching password brute-force attacks and the defenses that stop them.</p></div>
+          <div class="meta"><span>Python · Lab</span></div>
+          <div class="links"><a class="tlink" href="https://github.com/rhizzyxvaici171-cloud/brute-force-lab" target="_blank" rel="noopener">Repo <span class="ar">↗</span></a></div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <footer>
-    <p class="principle">Build. Learn. Secure. Innovate.</p>
-    <p>rhizzyxvaici171@gmail.com</p>
-    <p>© 2026 Rhizzy</p>
-  </footer>
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Products</p>
+        <h2>Products, built security-first</h2>
+        <p class="section-lede">Where the tools' habits meet real users: never trust the client, and let the server and database enforce the rules.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <span class="pill beta" style="align-self:flex-start">Beta · real users</span>
+          <h3>R-Guild</h3>
+          <p>A mobile security and digital-wellness app covering device recovery, permission monitoring, intruder detection and family safety. In beta with real users, not yet on the Play Store.</p>
+          <div class="stack"><span>Flutter</span><span>Dart</span><span>Mobile security</span></div>
+        </article>
+        <article class="product">
+          <span class="pill dev" style="align-self:flex-start">In development</span>
+          <h3>SkillForge</h3>
+          <p>A competitive skill platform where scores are computed server-side, answer keys can't be read from the browser, and reward settlement is idempotent.</p>
+          <div class="stack"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
+        </article>
+        <article class="product">
+          <span class="pill concept" style="align-self:flex-start">Concept</span>
+          <h3>FitSure</h3>
+          <p>An AR shopping-confidence platform exploring virtual try-on, size recommendations and verified buyer evidence, with privacy treated as a product requirement.</p>
+          <div class="stack"><span>AR</span><span>Personalization</span><span>Privacy by design</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-</div>
+  <section class="section">
+    <div class="wrap">
+      <figure class="pull">
+        <blockquote>During an authorized security review, I found an application exposing API keys directly in client-side code. A small, overlooked detail that could have turned into a large, unplanned bill.</blockquote>
+        <figcaption>I reported it and helped move the keys server-side. That finding became <a href="https://github.com/rhizzyxvaici171-cloud/leakhound" target="_blank" rel="noopener">LeakHound</a>, and it's why I treat security as architecture rather than a final checklist.</figcaption>
+      </figure>
+    </div>
+  </section>
 
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>About</p>
+        <h2>Software with security built into the architecture, not bolted on after.</h2>
+      </div>
+      <div class="prose">
+        <p>I'm a software developer and cybersecurity-focused builder working across full-stack web and mobile development, backend systems and application security. I care about what happens when a system is used the way it wasn't meant to be: what a malicious client could forge, what a server should never trust, and what a database should enforce on its own.</p>
+        <p>Beyond the code, I'm interested in the business side of technology: taking an idea from problem to product, and building things that create real value rather than another feature in a crowded market.</p>
+        <p class="label">Currently exploring</p>
+        <div class="tags">
+          <span>Application security</span><span>Cloud security</span><span>Linux</span><span>Penetration testing</span>
+          <span>Full-stack development</span><span>Mobile development</span><span>System design</span><span>Startup fundamentals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="motto">Build. Learn. <em>Secure.</em> Innovate.</p>
+      <nav class="social" aria-label="Elsewhere">
+        <a href="https://github.com/rhizzyxvaici171-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/rhizzy-x-vaici-53b99a3a8" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.tiktok.com/@rhizzyxvaici?_r=1&amp;_t=ZS-99jFt0uekvC" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61592984109378" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rhizzy</span>
+      <a href="mailto:rhizzyxvaici171@gmail.com">rhizzyxvaici171@gmail.com</a>
+    </div>
+  </div>
+</footer>
 
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  var moon=document.getElementById('icon-moon'), sun=document.getElementById('icon-sun');
+  function isDark(){ var t=root.getAttribute('data-theme'); return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches); }
+  function sync(){ var d=isDark(); moon.hidden=d; sun.hidden=!d; btn.setAttribute('aria-label', d?'Switch to light theme':'Switch to dark theme'); }
+  try{ var saved=localStorage.getItem('rz-theme'); if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved); }catch(e){}
+  sync();
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark'; root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('rz-theme',next); }catch(e){} sync();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 
+  var chips=document.querySelectorAll('.chip'), tools=document.querySelectorAll('.tool');
+  Array.prototype.forEach.call(chips,function(c){
+    c.addEventListener('click',function(){
+      var f=c.getAttribute('data-f');
+      Array.prototype.forEach.call(chips,function(x){ x.setAttribute('aria-pressed', String(x===c)); });
+      Array.prototype.forEach.call(tools,function(t){ t.hidden = !(f==='all' || t.getAttribute('data-cat')===f); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
