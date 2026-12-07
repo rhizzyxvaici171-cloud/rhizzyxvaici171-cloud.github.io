@@ -96,7 +96,7 @@
 
   /* hero */
   .hero{padding:clamp(56px,9vw,116px) 0 clamp(56px,7vw,92px)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,72px);align-items:center}
   .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:.9rem;font-weight:500}
   .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-deco)}
   h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
@@ -108,7 +108,21 @@
   .stats dt{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .stats dd{margin:8px 0 0;color:var(--muted);font-size:.9rem;line-height:1.35}
   .hero-art{position:relative}
-  .hero-art svg{display:block;width:100%;height:auto}
+  .hero-art::before{content:"";position:absolute;inset:-26px -18px -30px 26px;background:var(--accent-soft);border-radius:28px;z-index:0}
+  .term{position:relative;z-index:1;background:#1A1918;color:#E9E6DC;border:1px solid #2E2D2A;border-radius:14px;
+    box-shadow:0 2px 4px rgba(20,20,19,.08),0 24px 48px rgba(20,20,19,.16);overflow:hidden;font-family:var(--mono);font-size:.8rem;line-height:1.85}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #2E2D2A;background:#222120}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#3E3C38}
+  .term-bar i:first-child{background:#D97757}
+  .term-bar span{margin-left:8px;color:#8D8A80;font-size:.74rem}
+  .term-body{padding:16px 18px 18px;overflow-x:auto}
+  .tl{white-space:pre;animation:tl-in .35s ease-out both;animation-delay:calc(var(--d) * .32s + .2s)}
+  .tl.gap{margin-top:8px}
+  .tp{color:#D97757} .tw{color:#F2F0E8;font-weight:500} .td{color:#8D8A80}
+  .tc{color:#E5735A} .th{color:#D9B08A} .tk{color:#8CC79F}
+  .cur{display:inline-block;width:8px;height:1.05em;vertical-align:-2px;background:#E9E6DC;animation:blink 1.1s steps(1) infinite}
+  @keyframes tl-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes blink{50%{opacity:0}}
 
   /* sections */
   .section{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
@@ -220,7 +234,7 @@
   }
   @media (max-width:860px){
     .hero .wrap{grid-template-columns:1fr}
-    .hero-art{max-width:340px;order:-1;margin-bottom:-8px}
+    .hero-art{max-width:460px;margin:12px 18px 0 0}
     .about{grid-template-columns:1fr}
   }
   @media (max-width:720px){ .nav-links{display:none} }
@@ -229,7 +243,7 @@
     .tool .links{grid-column:1;grid-row:auto;justify-content:flex-start}
     .stats{gap:12px}
   }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .tl,.cur{animation:none!important} }
 </style>
 </head>
 <body>
@@ -271,25 +285,23 @@
           <div><dt>3</dt><dd>Products in the works</dd></div>
         </dl>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M226 38c78 4 152 52 170 128 19 80-22 170-96 210-70 38-170 30-226-30C22 288 26 196 70 128 108 70 160 35 226 38Z" fill="var(--accent-soft)"/>
-          <g stroke="var(--text)" stroke-width="2.2" stroke-linecap="round">
-            <path d="M128 168 L210 122 L292 158 L248 238 L150 262 Z" opacity=".9"/>
-            <path d="M128 168 L248 238 M210 122 L150 262 M292 158 L332 262 L248 238" opacity=".55"/>
-          </g>
-          <g stroke="var(--text)" stroke-width="2.2">
-            <circle cx="128" cy="168" r="8" fill="var(--bg)"/>
-            <circle cx="210" cy="122" r="8" fill="var(--bg)"/>
-            <circle cx="150" cy="262" r="8" fill="var(--bg)"/>
-            <circle cx="332" cy="262" r="8" fill="var(--bg)"/>
-            <circle cx="292" cy="158" r="9" fill="var(--accent-deco)"/>
-            <circle cx="248" cy="238" r="9" fill="var(--accent-deco)"/>
-          </g>
-          <circle cx="268" cy="196" r="76" stroke="var(--text)" stroke-width="3.2"/>
-          <path d="M322 250 L378 306" stroke="var(--text)" stroke-width="11" stroke-linecap="round"/>
-          <path d="M226 168a52 52 0 0 1 40-24" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
-        </svg>
+      <div class="hero-art">
+        <div class="term" role="img" aria-label="A terminal session: whoami prints Rhizzy, security engineer and builder; ls lists the tools; a ScopeHound scan finds 3 issues with zero out-of-scope requests.">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>rhizzy@lab: ~</span></div>
+          <div class="term-body" aria-hidden="true">
+            <div class="tl" style="--d:0"><span class="tp">$</span> whoami</div>
+            <div class="tl" style="--d:1"><span class="tw">rhizzy</span> <span class="td">— security engineer &amp; builder</span></div>
+            <div class="tl gap" style="--d:2"><span class="tp">$</span> ls ~/tools</div>
+            <div class="tl" style="--d:3">scopehound   chainbreaker  reversescope</div>
+            <div class="tl" style="--d:3.4">leakhound    excavator     vetter</div>
+            <div class="tl" style="--d:3.8"><span class="td">… and 9 more</span></div>
+            <div class="tl gap" style="--d:5"><span class="tp">$</span> scopehound scan -s scope.txt</div>
+            <div class="tl" style="--d:6"><span class="tc">●</span> CRITICAL  redis open      <span class="td">:6379</span></div>
+            <div class="tl" style="--d:6.5"><span class="th">●</span> HIGH      secret in JS    <span class="td">:8082</span></div>
+            <div class="tl" style="--d:7"><span class="tk">✓</span> <span class="td">0 requests left scope</span></div>
+            <div class="tl gap" style="--d:8"><span class="tp">$</span> <span class="cur"></span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
